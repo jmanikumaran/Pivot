@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PivotJet charts - visual check</title>
+<style>
+  :root{--mp-bg:#fff;--mp-fg:#1f2430;--mp-muted:#6b7280;--mp-line:#e3e6ec}
+  body.dark{--mp-bg:#14171f;--mp-fg:#e6e9f0;--mp-muted:#9aa3b5;--mp-line:#2a3040}
+  body{margin:0;padding:14px;font:13px system-ui,sans-serif;background:var(--mp-bg);color:var(--mp-fg)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:14px}
+  .card{border:1px solid var(--mp-line);border-radius:8px;padding:6px 8px}
+  .card h4{margin:2px 0 4px;font-size:12px;color:var(--mp-muted)}
+  .box{height:300px}
+  button{font:inherit;margin-right:6px}
+</style>
+</head>
+<body>
+<p><button id="theme">Toggle dark</button> <span id="log"></span></p>
+<div class="grid" id="g"></div>
+<script type="module">
+import { Dataset, computePivot } from '../dist/core.js';
+import { PivotChart } from '../dist/index.js';
+
+const regions = ['North', 'South', 'East', 'West', 'Central', 'APAC'];
+const chans = ['Web', 'Store', 'Phone', 'Partner'];
+const rows = [];
+for (let i = 0; i < 4000; i++) rows.push({ Region: regions[i % 6], Channel: chans[(i * 7) % 4], Rev: ((i * 37) % 900) - (i % 17 === 0 ? 400 : 0) + 100 });
+const ds = Dataset.fromRows(rows, ['Region', 'Channel', { name: 'Rev', role: 'measure' }]);
+const res = await computePivot(ds, { rows: ['Region'], cols: ['Channel'], values: [{ field: 'Rev', agg: 'sum', format: 'compact' }] });
+const wide = await computePivot(Dataset.fromRows(Array.from({ length: 40 }, (_, i) => ({ K: `A fairly long category label ${i}`, V: (i * 13) % 50 + 5 })), ['K', { name: 'V', role: 'measure' }]), { rows: ['K'], values: ['V'] });
+
+const g = document.getElementById('g');
+const charts = [];
+const add = (title, result, opts) => {
+  const c = document.createElement('div');
+  c.className = 'card';
+  c.innerHTML = `<h4>${title}</h4><div class="box"></div>`;
+  g.appendChild(c);
+  charts.push(new PivotChart(c.querySelector('.box'), { ...opts, height: '100%' }));
+  charts.at(-1).setResult(result);
+};
+for (const t of ['column', 'bar', 'stackedColumn', 'stackedBar', 'line', 'area', 'stackedArea', 'pie', 'donut']) add(t, res, { type: t });
+add('column - 40 long labels', wide, { type: 'column' });
+add('bar - 40 long labels', wide, { type: 'bar' });
+add('pie - 40 slices -> Other', wide, { type: 'pie' });
+window.charts = charts;
+document.getElementById('theme').onclick = () => { document.body.classList.toggle('dark'); charts.forEach((c) => c.render()); };
+charts[0].on('pointclick', (e) => (document.getElementById('log').textContent = `click: ${e.category} / ${e.series} = ${e.value}`));
+</script>
+</body>
+</html>

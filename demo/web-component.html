@@ -1,0 +1,25 @@
+<!doctype html>
+<!-- No bundler, no framework: one <script> tag and a custom element. Same markup works in React/Vue/Angular. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PivotJet – web component</title>
+<style>body{font:14px system-ui;margin:16px}pivotjet-designer{height:560px}</style>
+</head>
+<body>
+<h3>&lt;pivotjet-designer&gt; via script tag</h3>
+<pivotjet-designer id="p"></pivotjet-designer>
+<p id="log" style="color:#666"></p>
+<script src="../dist/pivotjet.min.js"></script>
+<script>
+  const { Dataset } = PivotJet;
+  const regions = ['East', 'West', 'North', 'South'], prods = ['Widget', 'Gadget', 'Gizmo'];
+  const rows = [];
+  for (let i = 0; i < 200000; i++) rows.push({ Region: regions[i % 4], Product: prods[(i * 7) % 3], Date: new Date(Date.UTC(2023, i % 12, 1 + (i % 28))), Sales: (i % 97) + 1 });
+  const el = document.getElementById('p');
+  el.spec = { rows: [{ field: 'Region' }], cols: [{ field: 'Product' }], values: [{ field: 'Sales', agg: 'sum' }] };
+  el.data = Dataset.fromRows(rows, ['Region', 'Product', { name: 'Date', type: 'date' }, { name: 'Sales', role: 'measure' }]);
+  el.addEventListener('change', (e) => (document.getElementById('log').textContent = 'spec changed: ' + JSON.stringify(e.detail)));
+</script>
+</body>
+</html>
