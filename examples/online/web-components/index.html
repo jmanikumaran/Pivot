@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>pivotjet - web components (any framework)</title>
+  <style>
+    html, body { height: 100%; margin: 0; font: 14px system-ui, sans-serif; }
+    body { display: flex; flex-direction: column; }
+    header { padding: 8px 12px; background: #0f172a; color: #fff; }
+    pivotjet-designer { flex: 1; min-height: 0; margin: 8px; }
+  </style>
+</head>
+<body>
+  <header><b>pivotjet</b> - <code>&lt;pivotjet-designer&gt;</code> works in Lit, Qwik, Astro, Angular, or no framework</header>
+  <pivotjet-designer id="p"></pivotjet-designer>
+  <script type="module" src="/main.js"></script>
+</body>
+</html>

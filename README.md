@@ -2,7 +2,7 @@
 
 [![npm version](https://img.shields.io/npm/v/@mdgs/pivotjet.svg)](https://www.npmjs.com/package/@mdgs/pivotjet) [![npm downloads](https://img.shields.io/npm/dm/@mdgs/pivotjet.svg)](https://www.npmjs.com/package/@mdgs/pivotjet) [![license: MIT](https://img.shields.io/npm/l/@mdgs/pivotjet.svg)](https://opensource.org/licenses/MIT) ![types included](https://img.shields.io/badge/types-included-blue.svg) ![zero dependencies](https://img.shields.io/badge/dependencies-0-brightgreen.svg)
 
-**[Live demo](https://jmanikumaran.github.io/Pivot/)**: generate 100k to 10M rows and try the designer in your browser.
+**[Live demo](https://jmanikumaran.github.io/Pivot/)**: generate 100k to 10M rows and try the designer in your browser. **[Try it online (StackBlitz)](#try-it-online)** in React, Vue, Angular, Svelte, Solid or plain JavaScript.
 
 A pivot table **engine, viewer and designer** built for large data. Ingests and pivots **10 million+ records in the browser or Node**, with zero dependencies and no framework lock-in.
 
@@ -57,6 +57,25 @@ Try it locally in a minute: `npm run demo` (generate 100k to 10M rows and use th
 ```bash
 npm install @mdgs/pivotjet
 ```
+
+### Try it online
+
+Nothing to install: the examples open in StackBlitz and run the published package on 200,000 made-up rows. pivotjet has no framework dependency, so it has no framework version of its own to satisfy. **Minimum version** is what the recipe code needs (taken from the framework features it uses); **Tested with** is the version the online example was run on. Versions below the minimum were not tried.
+
+| Framework | Minimum version | Tested with | Try it online |
+| --- | --- | --- | --- |
+| Plain JavaScript / script tag | any browser with ES modules | any modern browser | [Open in StackBlitz](https://stackblitz.com/github/jmanikumaran/Pivot/tree/main/examples/online/vanilla?file=main.js) |
+| React | 16.8 (hooks) | 19.3 | [Open in StackBlitz](https://stackblitz.com/github/jmanikumaran/Pivot/tree/main/examples/online/react?file=src/Pivot.jsx) |
+| Next.js | 13.4 (App Router, client component) | 16.5 | [Open in StackBlitz](https://stackblitz.com/github/jmanikumaran/Pivot/tree/main/examples/online/nextjs?file=app/PivotPage.jsx) |
+| Vue 3 | 3.2 (`<script setup>`) | 3.5 | [Open in StackBlitz](https://stackblitz.com/github/jmanikumaran/Pivot/tree/main/examples/online/vue?file=src/Pivot.vue) |
+| Angular | 15 (standalone components) | 22 (needs TypeScript 6.0) | [Open in StackBlitz](https://stackblitz.com/github/jmanikumaran/Pivot/tree/main/examples/online/angular?file=src/app/pivot.component.ts) |
+| Svelte | 5 (the recipe uses runes; a Svelte 4 variant is in the notes) | 5.61 | [Open in StackBlitz](https://stackblitz.com/github/jmanikumaran/Pivot/tree/main/examples/online/svelte?file=src/Pivot.svelte) |
+| SolidJS | 1.7 (`vite-plugin-solid` needs 1.x) | 1.9 (Solid 2 not tried) | [Open in StackBlitz](https://stackblitz.com/github/jmanikumaran/Pivot/tree/main/examples/online/solid?file=src/Pivot.jsx) |
+| Web components (Lit, Qwik, Astro, any) | a browser with custom elements | any modern browser | [Open in StackBlitz](https://stackblitz.com/github/jmanikumaran/Pivot/tree/main/examples/online/web-components?file=main.js) |
+
+**Browsers:** the code is compiled to ES2020 (Chrome and Edge 80, Firefox 74, Safari 13.1 or newer); the runtime features it uses beyond syntax were not tested on old browsers. **Node:** 18 or newer.
+
+**Browsers:** the code is compiled to ES2020 (Chrome and Edge 80, Firefox 74, Safari 13.1 or newer); the runtime features it uses beyond syntax were not tested on old browsers. **Node:** 18 or newer.
 
 ## Quick start (ESM)
 
@@ -399,7 +418,7 @@ In a Chromium-based browser the same 10 M dataset loads in 5.1 s into 320 MB of 
 
 ### Measured: GST invoices, 10,000,000 line items
 
-A realistic invoice register: **363,417 invoices with 5-50 items each** (10 M lines, 26 columns): invoice no / date / type, customer, GSTIN, place of supply, payment terms, salesperson, warehouse, item, HSN, UoM, GST rate, qty, rate, discount %, gross, discount, taxable value, CGST / SGST / IGST (IGST for inter-state), line total, plus credit notes. Node 24, Intel i7-11800H (16 threads), 32 GB RAM, Windows 11.
+A realistic invoice register: **363,417 invoices with 5-50 items each** (10 M lines, 26 columns): invoice no / date / type, customer, GSTIN, place of supply, payment terms, salesperson, warehouse, item, HSN, UoM, GST rate, qty, rate, discount %, gross, discount, taxable value, CGST / SGST / IGST (IGST for inter-state), line total, plus credit notes. Source: [`bench/invoice-example.mjs`](bench/invoice-example.mjs) (`node --max-old-space-size=8192 bench/invoice-example.mjs`; add `ONLY=median` to run one case). Node 24, Intel i7-11800H (16 threads), 32 GB RAM, Windows 11.
 
 | Operation | Time | Result cells |
 | --- | --- | --- |
@@ -631,4 +650,3 @@ Double-click a cell (or press Enter on a selected one) to drill into the raw rec
 
 CSS variables on `.mp-root` (`--mp-bg`, `--mp-fg`, `--mp-accent`, `--mp-line`, …). `theme: 'light' | 'dark' | 'auto'` follows `prefers-color-scheme`. Styles are injected automatically; there is no CSS file to import.
 
-MIT

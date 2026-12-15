@@ -6,6 +6,15 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.1.3]
+
+### Fixed
+- `import '@mdgs/pivotjet/elements'` now registers `<pivotjet-designer>` and `<pivotjet-viewer>` in bundlers (Vite, webpack, Rollup). The `sideEffects` setting still named the old source file, so bundlers dropped the import.
+- README images no longer point at a specific version.
+
+### Added
+- Online examples (StackBlitz) for plain JavaScript, React, Vue, Angular, Svelte, SolidJS and web components, and a table of supported framework versions in the README.
+
 ## [0.1.2]
 
 ### Changed
